@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" class="js-pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arnaud Bellemare | Gestion Velora &amp; Permutation Research</title>
+<meta name="description" content="Arnaud Bellemare runs Gestion Velora, a property management company, and builds practical AI tools under Permutation Research: Company OS, GEOSITION, Sentinel, Hearth, Slop/acc, AI History Kit, Agent-Me, app-intel, Research Desk, Gridray and X Cozy Theme.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="project-panel.css">
+<noscript><style>.js-pending .text, .js-pending .stage { visibility: visible; }</style></noscript>
+<style>
+  .container { position: relative; overflow: clip; }
+  .stage { margin-block-start: clamp(40px, 7vw, 68px); }
+
+  .signature-wrapper {
+    position: relative;
+    isolation: isolate;
+    margin-block-start: clamp(22px, 5vw, 40px);
+    display: grid;
+    grid-template-columns: minmax(76px, 1fr) minmax(0, 340px) minmax(76px, 1fr);
+    align-items: center;
+    column-gap: 8px;
+  }
+  .signature-wrapper::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -24px;
+    background: radial-gradient(ellipse 55% 43% at 50% 56%, #42281169, #1d150d30 57%, transparent 100%);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .signature-wrapper::before { animation: firelight 5.4s ease-in-out infinite; }
+  }
+  @keyframes firelight {
+    0%, 100% { opacity: .79; }
+    19%, 72% { opacity: .92; }
+    41%, 81% { opacity: 1; }
+  }
+  .signature { justify-self: start; }
+  .tally { justify-self: end; text-align: end; white-space: normal; }
+  .campfire {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 25 / 12;
+    mask-image: radial-gradient(ellipse 70% 70%, #000 48%, transparent 80%);
+    background: center / 100% 100% no-repeat url("assets/campfire.webp");
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .campfire.fallback-motion {
+      background-image: url("assets/campfire-loop.webp"), url("assets/campfire.webp");
+    }
+  }
+  .campfire canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .campfire-sparks { z-index: 1; pointer-events: none; }
+  .campfire-trigger {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 15%;
+    inset-inline-start: 50%;
+    inline-size: clamp(44px, 29%, 98px);
+    block-size: 64%;
+    min-block-size: 44px;
+    transform: translateX(-50%);
+    border-radius: 48%;
+    pointer-events: auto;
+    touch-action: manipulation;
+  }
+  .campfire-trigger:focus-visible { outline-offset: -2px; }
+  .text .w:has(> .crew-edit) { display: inline; }
+  .crew-ember-letter { animation: crew-ember-cool 4.6s linear both; }
+  @keyframes crew-ember-cool {
+    from { color: #ff8a70; text-shadow: 0 0 4px #ff604f9e, 0 0 12px #f345245c; }
+    36% { color: #ed765e; text-shadow: 0 0 3px #ff604f61, 0 0 7px #f3452430; }
+    72% { color: #ce7f70; text-shadow: 0 0 2px #ff604f26, 0 0 4px #f3452412; }
+    to { color: inherit; text-shadow: none; }
+  }
+  .crew-edit-caret {
+    position: relative;
+    display: inline-block;
+    inline-size: 0;
+    block-size: .88em;
+    vertical-align: -.08em;
+  }
+  .crew-edit-caret::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 1px;
+    inline-size: 1.5px;
+    background: var(--highlight);
+    animation: crew-caret-blink .56s steps(1, end) infinite;
+  }
+  .crew-typing .crew-edit-caret::after { background: #ff956b; }
+  .crew-edit:is([data-edit-state="erasing"], [data-edit-state="typing"]) .crew-edit-caret::after {
+    animation: none;
+  }
+  @keyframes crew-caret-blink {
+    50% { opacity: 0; }
+  }
+  @media (max-width: 520px) {
+    .signature-wrapper { grid-template-columns: 1fr 1fr; row-gap: 4px; }
+    .campfire { grid-area: 1 / 1 / 2 / -1; width: min(100%, 340px); justify-self: center; }
+    .signature { grid-area: 2 / 1; }
+    .tally { grid-area: 2 / 2; }
+  }
+  .signature path { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+  .tally a { color: #d9d9d9; text-decoration: none; transition: color .2s var(--ease-out); }
+  @media (hover: hover) { .tally a:hover { color: var(--highlight); } }
+
+  .cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .cursor.in { opacity: .9; }
+  .cursor.in:is(.idle, .startled) { opacity: .98; }
+  .cursor:is(.idle, .startled) svg {
+    transform: translate(-7px, -13px) rotate(var(--cursor-angle)) scale(1.24);
+    transform-origin: 7px 13px;
+    filter: grayscale(var(--cursor-gray, 0)) drop-shadow(0 1px 2px #000)
+      drop-shadow(0 0 5px rgb(247 161 83 / calc(.46 * (1 - var(--cursor-gray, 0)))));
+  }
+  .cursor svg { position: absolute; left: 0; top: 0; display: block; transition: opacity .12s, transform .18s; }
+  .cursor.startled svg { transition: none; }
+  /* Without the script, the list simply shows every project. */
+  .all { list-style: none; margin: 0; padding: 0; font-size: 18px; line-height: 1.4; }
+  .all li + li { margin-block-start: 10px; }
+  .all a { color: #fff; font-weight: 600; text-decoration: none; }
+  .all[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main class="container">
+  <h1 class="sr-only">Arnaud Bellemare runs Gestion Velora in Montréal and builds AI tools at Permutation Research.</h1>
+
+  <header class="homepage-header">
+    <button type="button" class="profile-portrait project-open" data-project-open aria-label="Open projects" title="Open projects" aria-expanded="false" aria-controls="project-drawer" hidden>
+      <img src="assets/arnaud-portrait.webp" width="192" height="192" alt="">
+    </button>
+    <nav class="links" aria-label="Portfolio">
+      <button type="button" class="chip project-open" data-project-open aria-expanded="false" aria-controls="project-drawer" hidden>Projects</button>
+      <a href="blog/">About me</a>
+      <a href="https://github.com/arnaudbellemare">GitHub
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11L11 5M6 5H11V10" stroke="currentColor" stroke-width="1.33" stroke-linecap="square"/></svg>
+      </a>
+      <a href="mailto:info@gestionvelora.com">Email
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5H13.5V11.5H2.5Z M2.5 4.5L8 9L13.5 4.5" stroke="currentColor" stroke-width="1.33" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <div class="content">
+    <div class="text">
+      <p>I run <a class="highlight" href="https://gestionvelora.com">Gestion Velora</a>, a property management company in Montréal. In my free time, I test agents in production, <span class="crew-edit" data-revision="build evals from real agent runs,">turn execution traces into evals,</span> and require human approval before agents take consequential actions.</p>
+      <p>At <a class="highlight" href="https://github.com/PermutationResearch">Permutation Research</a>, I build self-hosted agent infrastructure, <span class="crew-edit" data-revision="run models on my own hardware, and cut agent latency.">run models locally, and make agents faster.</span> <span class="crew-edit" data-revision="I love building products people need, with interfaces they enjoy using and engineering they can rely on.">I love building products people actually need, with thoughtful design and sound engineering.</span></p>
+    </div>
+  </div>
+
+  <section class="stage" aria-labelledby="home-projects-title">
+    <div class="project-shelf-header">
+      <h2 id="home-projects-title">Projects</h2>
+      <button type="button" class="project-open project-shelf-open" data-project-open aria-expanded="false" aria-controls="project-drawer" hidden>View all <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="project-shelf" hidden></div>
+    <!-- The list is the source of truth: the script reads it to build the stage. -->
+    <ul class="all">
+      <li data-featured data-preview="blog/assets/company-hsm.webp" data-preview-alt="The Company OS homepage hero with the workspace preview below it."><a href="https://www.companyhsm.com">Company OS</a> <span>An operating system where people and AI agents share the work, and every result comes with proof.</span></li>
+      <li data-featured data-preview="blog/assets/geosition.webp" data-preview-alt="The GEOSITION homepage with product photography and a domain search button."><a href="https://www.geositionai.com">GEOSITION</a> <span>Audits how ready a website is for AI search, and what to fix.</span></li>
+      <li data-preview="assets/project-previews/sentinel.webp" data-preview-alt="Sentinel’s product homepage with its agent-trust headline over an illustrated landscape."><a href="https://github.com/PermutationResearch/sentinel">Sentinel</a> <span>Tests whether your AI API blocks prompt injection, before your users find out it doesn't.</span></li>
+      <li data-preview="assets/project-previews/hearth.webp" data-preview-alt="The Hearth research workspace with a sample session and the Agents panel."><a href="https://github.com/PermutationResearch/hearth">Hearth</a> <span>Self-hosted dev machines: persistent microVMs with a built-in agent.</span></li>
+      <li data-featured data-preview="blog/assets/app-intel-explore.webp" data-preview-alt="The app-intel Explore view showing app-store rankings."><a href="https://github.com/PermutationResearch/app-intel">app-intel</a> <span>A local App Store and Google Play tracker: one Rust binary, one SQLite file.</span></li>
+      <li data-preview="assets/project-previews/ai-history-kit.webp" data-preview-alt="AI History Kit command output backing up and searching demo conversations."><a href="https://github.com/arnaudbellemare/ai-history-kit">AI History Kit</a> <span>Backs up your Claude, ChatGPT and Codex conversations, then cleans, redacts and searches them on your machine.</span></li>
+      <li data-preview="assets/project-previews/agent-me.webp" data-preview-alt="Agent-Me’s activity review workspace with built-in sample data."><a href="https://github.com/PermutationResearch/agent-me">Agent-Me</a> <span>Turns your agent traces into data you own, and into prompt and skill improvements you can test.</span></li>
+      <li data-preview="assets/project-previews/slopacc.webp" data-preview-alt="The Slop/acc homepage with its video template gallery."><a href="https://slopacc.com">Slop/acc</a> <span>Videos made from templates, by people or by agents over an API.</span></li>
+      <li data-preview="blog/assets/research-options-smile.webp" data-preview-alt="A Research Desk chat with a Bitcoin volatility smile chart."><a href="https://github.com/PermutationResearch/research-desk">Research Desk</a> <span>A research chat for the markets that checks its numbers against the sources it read.</span></li>
+      <li data-preview="assets/project-previews/gridray.webp" data-preview-alt="Gridray’s blue spacing and size annotations on its demo table."><a href="https://github.com/PermutationResearch/gridray">Gridray</a> <span>Drag a frame over any website to X-ray its spacing, sizes, radii and 4px grid.</span></li>
+      <li data-preview="assets/project-previews/x-cozy-theme.webp" data-preview-alt="X Cozy Theme Studio showing the Midnight Lofi preset and its color palette."><a href="https://github.com/PermutationResearch/x-cozy-theme">X Cozy Theme</a> <span>Turns x.com into floating glass panels over your own backdrop.</span></li>
+    </ul>
+    <div class="signature-wrapper">
+      <a class="signature" href="https://github.com/arnaudbellemare" aria-label="Arnaud Bellemare on GitHub">
+        <svg width="72" height="34" viewBox="0 0 72 34" fill="none" aria-hidden="true">
+          <path pathLength="1" stroke="#D9D9D9" stroke-linecap="round" stroke-linejoin="round"
+            d="M2 31C7 22 12 10 16 3C18 10 20 20 23 30M8 19C13 17.5 18 17 24 17.5C30 18 33 15 33 10C33 5 29 4 28 9C27 15 28 24 29 31C33 25 39 22 42 24C45 26 41 31 34 30C42 29 47 23 52 18C55 15 58 15 59 18C60 22 62 25 70 21"/>
+        </svg>
+      </a>
+      <div class="campfire">
+        <canvas class="campfire-sparks" aria-hidden="true" hidden></canvas>
+        <button class="campfire-trigger" type="button" aria-label="Send the cursors to edit the introduction" hidden></button>
+      </div>
+      <span class="campfire-edit-status sr-only" role="status"></span>
+      <span class="meta tally"><a href="mailto:info@gestionvelora.com">Write to me ↗</a></span>
+    </div>
+  </section>
+</main>
+
+<aside id="project-drawer" class="project-drawer" aria-labelledby="project-drawer-title" hidden>
+  <header class="project-drawer-header">
+    <h2 id="project-drawer-title">Projects</h2>
+    <nav class="project-drawer-pager" aria-label="Project pages">
+      <button type="button" data-project-prev aria-label="Previous project page" title="Previous project page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+      </button>
+      <span class="project-drawer-page" aria-live="polite"></span>
+      <button type="button" data-project-next aria-label="Next project page" title="Next project page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+      </button>
+    </nav>
+    <div class="project-drawer-actions">
+      <button type="button" data-project-expand aria-label="Full screen" aria-pressed="false" title="Full screen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6 6M10 20H4v-6m0 6 6-6"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10h-6V4m0 6 6-6M4 14h6v6m0-6-6 6"/></svg>
+      </button>
+      <button type="button" data-project-close aria-label="Close projects" title="Close projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="project-drawer-rail">
+    <button type="button" class="profile-portrait" data-project-close aria-label="Back to homepage" title="Back to homepage">
+      <img src="assets/arnaud-portrait.webp" width="192" height="192" alt="">
+    </button>
+    <nav class="project-drawer-nav" aria-label="Portfolio sections">
+      <button type="button" data-project-top aria-current="page" aria-label="Projects" title="Projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </button>
+      <a href="blog/#about" aria-label="About me" title="About me">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+      </a>
+      <a href="blog/what-ive-been-building.html" aria-label="Showcase" title="Showcase">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+      </a>
+    </nav>
+    <a class="project-drawer-source" href="https://github.com/arnaudbellemare" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>
+    </a>
+  </div>
+  <div class="project-drawer-scroll">
+    <div class="project-drawer-content">
+      <ul class="project-drawer-list" aria-label="Projects on this page"></ul>
+    </div>
+  </div>
+</aside>
+
+<script src="site.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

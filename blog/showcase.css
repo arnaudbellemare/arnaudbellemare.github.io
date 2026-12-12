@@ -1,0 +1,130 @@
+.showcase {
+  --max-width: 1080px;
+}
+
+.showcase-header {
+  margin-block-end: 8px;
+}
+
+.showcase-header .text {
+  max-width: 43rem;
+}
+
+.showcase-header h1 {
+  font-size: clamp(1.875rem, 1.25rem + 2vw, 3.375rem);
+  line-height: 1.14;
+}
+
+.showcase-header .text p {
+  max-width: 52ch;
+  margin-block-start: 20px;
+}
+
+.showcase-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-block-start: 24px;
+}
+
+.showcase-nav a {
+  padding-block: 6px;
+  color: var(--text-muted);
+  font: .75rem/1.5 var(--mono);
+  text-decoration: none;
+}
+
+.showcase-nav a:hover {
+  color: var(--highlight);
+}
+
+.showcase-body {
+  display: grid;
+  gap: clamp(44px, 7vw, 88px);
+}
+
+.showcase-body > * + * { margin-block-start: 0; }
+
+.showcase-section {
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--divider);
+  scroll-margin-block-start: 24px;
+}
+
+.showcase-section h2 {
+  margin: 0 0 12px;
+  color: var(--text-strong);
+  font: 500 clamp(1.25rem, 1rem + .65vw, 1.625rem)/1.3 var(--font-heading);
+  letter-spacing: -.025em;
+}
+
+.showcase-section > p {
+  max-width: 64ch;
+}
+
+.example-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  margin-block-start: 24px;
+}
+
+.example-grid figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.example-grid a {
+  display: block;
+}
+
+.example-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--divider);
+  border-radius: 4px;
+}
+
+.example-grid figcaption {
+  margin-block-start: 10px;
+  color: var(--text-muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.example-grid figcaption strong {
+  display: block;
+  margin-block-end: 4px;
+}
+
+.research-examples {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.research-examples .research-image {
+  display: block;
+}
+
+.research-examples figcaption a,
+.research-landing figcaption a {
+  display: inline;
+}
+
+.research-landing {
+  margin-block-start: 24px;
+  border-block-start: 1px solid var(--divider);
+  padding-block-start: 14px;
+}
+
+.research-landing summary {
+  color: var(--text-muted);
+  cursor: pointer;
+  font: .8125rem/1.5 var(--mono);
+}
+
+@media (width <= 760px) {
+  .example-grid { grid-template-columns: minmax(0, 1fr); }
+}

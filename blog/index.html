@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" class="js-pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About me | Arnaud Bellemare</title>
+<meta name="description" content="About Arnaud Bellemare and his work on local models, GEPA, agent latency, YC-Bench, market tools, and property operations.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<noscript><style>.js-pending .text, .js-pending .stage, .js-pending .fade-in { visibility: visible; }</style></noscript>
+</head>
+<body>
+<main class="container page">
+  <a class="home-link" href="../">← Arnaud Bellemare</a>
+  <nav class="links" aria-label="Elsewhere">
+    <a href="https://github.com/arnaudbellemare">GitHub</a>
+    <a href="mailto:info@gestionvelora.com">Email</a>
+  </nav>
+
+  <section id="about" class="about-section" aria-labelledby="about-title">
+    <header class="about-header">
+      <div class="text">
+        <h1 id="about-title">About me</h1>
+      </div>
+      <a class="notes-link" href="#notes">Notes <span aria-hidden="true">↓</span></a>
+    </header>
+    <div class="post">
+      <p>I'm Arnaud Bellemare. I run Gestion Velora, a property management company in Montréal, and I spend the rest of my time building and testing AI agent infrastructure end to end, from the model layer up to production operations.</p>
+
+      <p>I like owning the full loop, from the model and data to the tools people use and the way those tools run in production.</p>
+
+      <h2>Agent infrastructure, evaluation, and local models</h2>
+      <p>I built <a href="https://github.com/PermutationResearch/hearth">Hearth</a>, which runs agent workspaces in self-hosted Firecracker microVMs with persistent ZFS disks and an approval journal. I’ve also worked on <a href="https://github.com/PermutationResearch/sentinel">Sentinel</a> as a control gateway, on <a href="https://github.com/PermutationResearch/HSM-II">Company OS</a> for persistent agent workflows, and on early formal verification with TLA+.</p>
+      <p>With <a href="https://github.com/PermutationResearch/agent-me"><code>agent-me</code></a> and <a href="https://github.com/arnaudbellemare/ai-history-kit">AI History Kit</a>, I work on capturing, reviewing, and redacting real agent sessions. Those traces can become evals, examples of how to repair a failed run, and eventually private fine-tuning datasets. I use GEPA to test changes to prompts and skills, including in my <a href="https://github.com/arnaudbellemare/enterprise-ai-context-demo">GEPA-DSPy demo</a>, and I use <a href="https://github.com/arnaudbellemare/yc-bench">YC-Bench</a> to study what happens when an agent has to run a simulated company over a year.</p>
+      <p>I also work on latency across the whole system, from model calls and retrieval to tools and agent handoffs. I run open-weight models on my own hardware to understand how they behave, how they can be modified, and what it takes to deploy them privately. I was active early in the Heretic Discord, where 70% of the abliterated models on Hugging Face were coming from.</p>
+
+      <h2>How I let agents contribute code</h2>
+      <p>On Company OS, our pre-commit hooks check staged changes for secrets, syntax errors, and lint or formatting issues. Before a push, we scan the branch’s commits for secrets, type-check affected TypeScript packages, and replay recorded tool calls against expected behavior.</p>
+      <p>I give agents access to the files and tools they need for the task. I treat source files, webpages, and tool responses as untrusted input because any of them can contain prompt injection. I review diffs and test evidence, and keep production changes and broader access behind explicit approval.</p>
+
+      <h2>Market data, charting, and research</h2>
+      <p>I built <a href="https://github.com/PermutationResearch/pinechart">Pinechart</a> around a Rust market-data core and a browser chart that runs Pine Script indicators. I’ve worked on streaming trades into candles and measuring where latency accumulates between the exchange, the core, and the browser. The chart also supports order-flow views such as footprint, volume profile, and anchored VWAP.</p>
+      <p>I built a Robinhood Trenches reconstruction as part of <a href="https://github.com/PermutationResearch/market-desk">Market Desk</a>, then worked on market-data tools for Robinhood Chain and Hyperliquid, including live trade tape, stock-token flow, quote analytics, and paper trading. I’ve also worked on <a href="https://github.com/PermutationResearch/research-desk">Research Desk</a> for market research with source checks, and on quantitative experiments in options, portfolio construction, and market making.</p>
+
+      <p>I also work on a model portfolio for public equities focused on AI. Trade OS brings portfolio weights, public SEC filings, macro context, and risk signals into one place. We label where the data came from and when it was updated. <a href="https://github.com/PermutationResearch/alloiq-replica">Thelma Finance source</a> · <a href="https://www.thelmafinance.com/">Visit Thelma Finance</a>.</p>
+
+      <h2>Property operations and business software</h2>
+      <p>Gestion Velora gives me a place to test these systems against real work. With <a href="https://github.com/arnaudbellemare/company-mailops">MailOps</a> and Company OS, I work on email triage, invoice review, and building operations with human approval. I’ve also worked on tools for condo managers and residents, along with property research and spatial home capture.</p>
+
+      <h2>Search, media, and everyday tools</h2>
+      <p>With <a href="https://github.com/arnaudbellemare/geosition">GEOSITION</a>, I work on how AI search discovers and describes websites. I built <a href="https://github.com/PermutationResearch/app-intel">app-intel</a> to track app-store data and keep observed rankings separate from estimates. For video, I work on <a href="https://github.com/arnaudbellemare/video-studio">Slop/acc</a> and template-driven production workflows.</p>
+      <p>I also build smaller tools around things I do every day. <a href="https://github.com/PermutationResearch/gridray">Gridray</a> inspects spacing and layout, <a href="https://github.com/PermutationResearch/x-cozy-theme">X Cozy Theme</a> customizes the X interface, and <a href="https://github.com/PermutationResearch/Loci">Loci</a> is a local visual reference library for macOS. I’ve worked on voice input with Voice Commander and on browser recording and video editing with Takeframe, my fork of <a href="https://github.com/CristianOlivera1/openvid">OpenVid</a>.</p>
+    </div>
+    <a class="about-contact" href="mailto:info@gestionvelora.com">Write to me <span aria-hidden="true">↗</span></a>
+  </section>
+
+  <section id="notes" class="stage" aria-labelledby="notes-title">
+    <div class="divider"></div>
+    <h2 id="notes-title" class="notes-title">Notes</h2>
+    <!-- Newest first. To add a post: copy a post file in this folder, then add a line here. -->
+    <ul class="posts fade-in">
+      <li><a href="what-ive-been-building.html">
+        <span class="post-info"><span class="post-title">What I’ve been building</span>
+        <span class="post-summary">Product screenshots and example answers from Research Chat.</span></span>
+        <time class="meta" datetime="2026-12-02">Dec 2, 2026</time>
+      </a></li>
+      <li><a href="four-more-projects-are-public.html">
+        <span class="post-info"><span class="post-title">Four more projects are public</span>
+        <span class="post-summary">app-intel, Research Desk, Gridray and X Cozy Theme.</span></span>
+        <time class="meta" datetime="2026-12-02">Dec 2, 2026</time>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<script src="../site.js"></script>
+<script>prepareIntro().then(() => root.classList.add('ready'));</script>
+</body>
+</html>
