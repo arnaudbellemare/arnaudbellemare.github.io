@@ -72,6 +72,13 @@
     touch-action: manipulation;
   }
   .campfire-trigger:focus-visible { outline-offset: -2px; }
+  .campfire-hint {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    font: 400 .625rem/1.2 var(--mono);
+    white-space: nowrap;
+  }
   .text .w:has(> .crew-edit) { display: inline; }
   .crew-ember-letter { animation: crew-ember-cool 4.6s linear both; }
   @keyframes crew-ember-cool {
@@ -195,7 +202,9 @@
       </a>
       <div class="campfire">
         <canvas class="campfire-sparks" aria-hidden="true" hidden></canvas>
-        <button class="campfire-trigger" type="button" aria-label="Send the cursors to edit the introduction" hidden></button>
+        <button class="campfire-trigger" type="button" aria-label="Send the cursors to edit the introduction" hidden>
+          <span class="campfire-hint">(click me)</span>
+        </button>
       </div>
       <span class="campfire-edit-status sr-only" role="status"></span>
       <span class="meta tally"><a href="mailto:info@gestionvelora.com">Write to me ↗</a></span>
